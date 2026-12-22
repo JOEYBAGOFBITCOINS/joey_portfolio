@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="EchoKey Quantum by B7. Try approving a simulated crypto transfer with a one-time code and see what happens if the recipient changes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>EchoKey Quantum • Transfer simulator</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+<script defer src="vault-lab.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#simulator"><img src="mark.svg" width="38" alt="">EchoKey<span>Quantum</span><small>by <b>B7</b></small></a>
+<nav aria-label="Main">
+<a href="#simulator"><i data-i="grid"></i>Simulator</a>
+<a href="#vault"><i data-i="lock"></i>Vault</a>
+<a href="#waystone"><i data-i="orbit"></i>Waystone Lab</a>
+<a href="#activity"><i data-i="history"></i>Activity</a>
+</nav>
+<div class="tools"><span class="tag"><b></b>Simulation only</span><button class="icon" id="help" aria-label="How it works"><i data-i="help"></i></button></div>
+</div></header>
+<main class="wrap">
+<noscript>This interactive lab uses JavaScript. Enable it to run the simulator.</noscript>
+<section id="simulator">
+<div class="title"><div><h1>One stolen key shouldn’t empty a wallet.</h1><p>EchoKey tests a vault that requires a second approval for each withdrawal. Try a transfer below or see what happens when someone has only the wallet key.</p><a class="textlink vaultlink" href="#vault">Test the vault with a stolen key <i data-i="arrow"></i></a></div>
+<div class="picker" id="scenarios"></div></div>
+<div class="split">
+<article class="box left">
+<div class="bar"><h2><i data-i="send"></i><span id="formTitle">New transfer</span></h2>
+<button class="icon" id="reset" title="Reset simulation" aria-label="Reset simulation"><i data-i="reset"></i></button></div>
+<form id="compose" autocomplete="off">
+<fieldset><legend>Network</legend><div id="networks"></div></fieldset>
+<div><label for="amount">Amount</label>
+<div class="field"><input id="amount" type="text" maxlength="32" inputmode="decimal" spellcheck="false" placeholder="0.00" aria-describedby="error"><strong id="unit"></strong></div>
+<p class="error" role="alert" id="error"></p></div>
+<div><span class="label" id="rlabel">Recipient</span><div class="picker" id="recipients"></div></div>
+<div><div class="line"><span class="label" id="mlabel">Protection mode</span><button type="button" id="explain" class="icon" aria-label="About protection modes"><i data-i="info"></i></button></div><div class="picker" id="modes"></div></div>
+<button class="primary" type="submit"><i data-i="play"></i>Run simulation</button>
+</form>
+<div id="review" hidden></div>
+</article>
+<article class="box monitor" id="monitor">
+<div class="bar"><h2><i data-i="pulse"></i>Security monitor</h2><span class="tag" id="state"></span></div>
+<div class="scene">
+<div class="node first"><div><i data-i="doc"></i></div><small>CHANNEL 1</small>Transfer</div>
+<div class="node second"><div><i data-i="finger"></i></div><small>CHANNEL 2</small>Approval</div>
+<div class="art"><img src="shield.svg" alt=""></div>
+</div>
+<div id="signals" aria-live="polite"></div>
+</article>
+</div>
+<article class="box recent">
+<div class="bar"><h2><i data-i="history"></i>Recent activity</h2><a class="textlink" href="#activity">View all <i data-i="arrow"></i></a></div>
+<div id="recent"></div>
+</article>
+</section>
+<section id="vault" hidden>
+<div class="title"><div><h1>Can one stolen key drain the vault?</h1>
+<p>Only funds placed in the vault follow its rules. Your wallet requests a withdrawal. A separate service must approve the same amount and recipient within five minutes.</p></div></div>
+<div class="split lab">
+<article class="box left">
+<h2><i data-i="wallet"></i>Withdraw 0.1 test ETH</h2>
+<p>Each test starts with 1 test ETH in a new Ethereum vault inside your browser. No wallet connection or real funds.</p>
+<div id="cases">
+<button class="field" data-trial="owner" aria-pressed="true">Stolen wallet key only</button>
+<button class="field" data-trial="normal" aria-pressed="false">Owner and second approval</button>
+<button class="field" data-trial="changed" aria-pressed="false">Recipient changed after approval</button>
+<button class="field" data-trial="device" aria-pressed="false">Unrecognized approval device</button>
+</div>
+<button class="primary" id="tryVault"><i data-i="play"></i>Run vault test</button>
+</article>
+<article class="box left"><h2><i data-i="pulse"></i>Withdrawal result</h2>
+<div id="verdict" aria-live="polite"></div></article>
+</div>
+<article class="box notes"><h2>What this protects</h2>
+<p><strong>Two approvals.</strong> The contract lets the owner request a withdrawal and the service release it. Neither can do both alone. This demo runs both roles on one device.</p>
+<p><strong>Privacy.</strong> A digital fingerprint called a hash binds approval to the exact transfer. It doesn’t hide payments on a public blockchain. This test stays in memory and collects no wallet details.</p>
+<p><strong>Quantum protection is still experimental.</strong> The service checks an ML-DSA post-quantum signature. The contract trusts the service and cannot enforce that check itself. A compromised service could skip it. There’s no key recovery yet. Never use real funds.</p>
+</article></section>
+<section id="waystone" hidden>
+<div class="title"><div><h1>Waystone Lab</h1><p>Try proposed Bitcoin spending rules with simulated signatures.</p></div>
+<a class="textlink" href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789" target="_blank" rel="noopener noreferrer">Read the proposal <i data-i="out"></i></a></div>
+<div class="split lab">
+<article class="box left">
+<h2><i data-i="orbit"></i>Spending policy</h2>
+<p>Choose a rule for a fictional Bitcoin output.</p>
+<div id="policies"></div>
+<h3>Simulated signatures supplied</h3>
+<div id="supply"></div>
+</article>
+<article class="box left">
+<h2><i data-i="layers"></i>Policy check</h2>
+<div id="policyResult" aria-live="polite"></div>
+<button class="primary" id="apply">Try in simulator<i data-i="arrow"></i></button>
+</article>
+</div>
+<article class="box notes"><h2>What would change for Bitcoin?</h2>
+<p>Waystone proposes new signature options for <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener noreferrer">Pay-to-Merkle-Root (P2MR)</a> outputs. These rules would apply to coins sent to an opted-in output. Existing Bitcoin addresses would keep their current rules.</p>
+<p>P-521 is a conventional elliptic curve. SHRINCS is a hash-based signature scheme designed for post-quantum security. A hybrid policy requires both. Some proposed variants also require today's secp256k1 signature. It cannot satisfy the proposed rules by itself.</p>
+<p>The revised proposal removed the automatic Tripwire mechanism. A separate SHRINCS backup path is optional. This lab models a single spending path using labels, with no real keys, cryptography or network validation.</p></article>
+</section>
+<section id="activity" hidden>
+<div class="title"><div><h1>Activity</h1><p id="historyNote">Results stay in memory until you reload or close this tab. CSV exports remain on your device.</p></div>
+<button class="secondary" id="export"><i data-i="download"></i>Export CSV</button></div>
+<article class="box recent"><div class="bar"><h2><i data-i="history"></i>Simulation log</h2>
+<select id="filter" aria-label="Filter activity"><option value="all">All outcomes</option><option value="approved">Approved</option><option value="blocked">Blocked</option></select></div>
+<div id="all"></div></article>
+<button class="textlink" id="clearLog">Clear local activity</button>
+</section>
+<footer><span><i data-i="lock"></i>Local simulation · No wallets or real funds</span><button class="textlink" id="guide"><i data-i="book"></i>How it works</button></footer>
+</main>
+<dialog aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Close"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+</body>
+</html>
